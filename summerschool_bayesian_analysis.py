@@ -115,11 +115,13 @@ train_emulators = False
 #Number of kept principal components
 npc = 9
 
+n_obs = 110
+
 #whiten and project data to principal component axis (only keeping first npc PCs)
 pc_tf_data=u[:,0:npc] * math.sqrt(u.shape[0]-1)
 #print(f'Shape of PC transformed data {pc_tf_data.shape}')
 #Scale Transformation from PC space to original data space
-inverse_tf_matrix= np.diag(s[0:npc]) @ vh[0:npc,:] * SS.scale_.reshape(1,9)/ math.sqrt(u.shape[0]-1)
+inverse_tf_matrix= np.diag(s[0:npc]) @ vh[0:npc,:] * SS.scale_.reshape(1,n_obs)/ math.sqrt(u.shape[0]-1)
 
 prior_df = pd.read_csv("PbPb2760_prior.txt", index_col=0)
 #print(prior_df.head())
